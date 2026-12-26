@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sillas de Ruedas en Argentina — Alquiler y Compra con Envío</title>
+  <meta name="description" content="Compará opciones de alquiler y compra de sillas de ruedas por zona, tipo y envío a domicilio. Coordiná rápido por WhatsApp con ortopedias verificadas." />
+  <style>
+    :root {
+      --bg: #0e1114;
+      --surface: #171b20;
+      --card: #1d2229;
+      --text: #f4f6f8;
+      --muted: #a6b0bc;
+      --accent: #d92d20;
+      --accent-hover: #b42318;
+      --border: #2c333d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 18px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 16px; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.04em; font-size: 1.05rem; }
+    .badge { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+    .hero { padding: 36px 0 24px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.15; }
+    .lead { color: var(--muted); max-width: 66ch; margin: 0 0 22px; }
+    .filters {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px; background: var(--surface); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+    }
+    select, input {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px; margin-top: 22px;
+    }
+    .item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
+    .tag { background: var(--surface); border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; color: var(--text); }
+    .price { font-size: 1.15rem; font-weight: 700; }
+    .btn {
+      display: inline-block; text-align: center; text-decoration: none;
+      background: var(--accent); color: #fff; font-weight: 600;
+      padding: 11px 14px; border-radius: 8px; border: 0; cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .trust {
+      margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .trust div { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .trust strong { display: block; margin-bottom: 4px; }
+    .trust span { color: var(--muted); font-size: 0.9rem; }
+    footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">MOVILIDAD YA</div>
+      <div class="badge">Alquiler y venta · Respuesta por WhatsApp</div>
+    </header>
+
+    <section class="hero">
+      <h1>Sillas de ruedas para alquiler o compra, sin dar vueltas</h1>
+      <p class="lead">
+        Filtrá por modalidad, tipo y zona de entrega. Te conectamos con disponibilidad real para altas médicas, viajes o uso permanente.
+      </p>
+
+      <div class="filters" aria-label="Filtros de búsqueda">
+        <select id="opFilter">
+          <option value="all">Alquiler y compra</option>
+          <option value="alquiler">Solo alquiler</option>
+          <option value="venta">Solo compra</option>
+        </select>
+        <select id="typeFilter">
+          <option value="all">Todos los tipos</option>
+          <option value="estandar">Estándar plegable</option>
+          <option value="traslado">De traslado / liviana</option>
+          <option value="reforzada">Reforzada / bariátrica</option>
+          <option value="electrica">Eléctrica / motorizada</option>
+        </select>
+        <input id="zoneFilter" type="text" placeholder="Zona o barrio (ej. CABA, Belgrano, Norte)" />
+      </div>
+
+      <div id="results" class="grid"></div>
+    </section>
+
+    <section class="trust">
+      <div><strong>Stock chequeado</strong><span>Confirmación previa antes de coordinar retiro o envío.</span></div>
+      <div><strong>Opciones para reintegro</strong><span>Consultá proveedores con factura apta obra social/prepaga.</span></div>
+      <div><strong>Sin registro obligatorio</strong><span>Pedí cotización o disponibilidad directo por WhatsApp.</span></div>
+    </section>
+
+    <footer>
+      Directorio informativo de derivación. Verificá condiciones de garantía y depósito con cada proveedor.
+    </footer>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5491100000000"; // Reemplazá por tu número con código de país
+
+    const ITEMS = [
+      { id: 1, title: "Silla de ruedas estándar plegable", op: "alquiler", type: "estandar", zone: "CABA / GBA", price: "Desde $X / quincena", note: "Reposapiés desmontables · Depósito a consultar" },
+      { id: 2, title: "Silla de traslado compacta (baúl)", op: "alquiler", type: "traslado", zone: "CABA / Zona Norte", price: "Desde $X / semana", note: "Ideal para consultas médicas y viajes" },
+      { id: 3, title: "Silla reforzada hasta 130 kg", op: "venta", type: "reforzada", zone: "AMBA / Envíos", price: "Consultar precio", note: "Estructura doble cruceta · Nueva" },
+      { id: 4, title: "Silla eléctrica plegable con autonomía", op: "venta", type: "electrica", zone: "CABA / Interior", price: "Consultar financiación", note: "Batería de litio · Garantía de proveedor" }
+    ];
+
+    const resultsEl = document.getElementById("results");
+    const opEl = document.getElementById("opFilter");
+    const typeEl = document.getElementById("typeFilter");
+    const zoneEl = document.getElementById("zoneFilter");
+
+    function render() {
+      const op = opEl.value;
+      const type = typeEl.value;
+      const zone = zoneEl.value.trim().toLowerCase();
+
+      const filtered = ITEMS.filter((it) =>
+        (op === "all" || it.op === op) &&
+        (type === "all" || it.type === type) &&
+        (!zone || it.zone.toLowerCase().includes(zone) || it.title.toLowerCase().includes(zone))
+      );
+
+      if (!filtered.length) {
+        resultsEl.innerHTML = `<div class="item"><strong>Sin coincidencias exactas</strong><span class="meta">Probá borrar la zona o consultanos directo por WhatsApp.</span></div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = filtered.map((it) => {
+        const msg = encodeURIComponent(`Hola, busco info por: ${it.title} (${it.op}) en zona ${zoneEl.value || it.zone}.`);
+        const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+        return `
+          <article class="item">
+            <div>
+              <div class="meta">
+                <span class="tag">${it.op.toUpperCase()}</span>
+                <span class="tag">${it.zone}</span>
+              </div>
+              <h2 style="margin:10px 0 6px;font-size:1.1rem;">${it.title}</h2>
+              <div style="color:var(--muted);font-size:0.9rem;">${it.note}</div>
+            </div>
+            <div>
+              <div class="price" style="margin-bottom:10px;">${it.price}</div>
+              <a class="btn" href="${href}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    [opEl, typeEl, zoneEl].forEach((el) => el.addEventListener("input", render));
+    render();
+  </script>
+</body>
+</html>
